@@ -1,4 +1,5 @@
 import { SceneViewer } from '@krisenstab/vantage'
+import { applyPointCloudDisplay } from './sceneState.js'
 
 /**
  * Boot a SceneViewer for preview/export.
@@ -96,6 +97,8 @@ export async function bootstrap({ isPreview }) {
 
     manifest = await viewer.openProject(readFile)
   }
+
+  applyPointCloudDisplay(viewer, manifest)
 
   return {
     canvas,

@@ -1,5 +1,5 @@
 import { SceneViewer } from '@krisenstab/vantage'
-import { applySlideState, resolveCamera } from '$preview/sceneState.js'
+import { applySlideState, applyPointCloudDisplay, resolveCamera } from '$preview/sceneState.js'
 
 // Off-screen canvas and viewer instance — created lazily, reused across calls.
 let canvas = null
@@ -54,6 +54,7 @@ async function ensureReady(handle) {
 
     viewer = new SceneViewer(canvas)
     manifest = await viewer.openProject(handle.fs.readFile)
+    applyPointCloudDisplay(viewer, manifest)
     // Wait two frames so the ResizeObserver has fired and the renderer
     // has set the canvas pixel dimensions before we capture anything.
     await waitFrame()

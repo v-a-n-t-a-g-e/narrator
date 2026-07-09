@@ -27,6 +27,25 @@ export function applySlideState(viewer, manifest, slide) {
 }
 
 /**
+ * Apply each point-cloud object's persisted display metadata (`pointSize`,
+ * `sizeAttenuation`) from the manifest. The installed vantage build loads
+ * point clouds with an auto-computed size and never reads this metadata
+ * itself, so we set it on the material once, right after the project opens.
+ */
+export function applyPointCloudDisplay(viewer, manifest) {
+  if (!manifest) return
+  for (let i = 0; i < manifest.objects.length; i++) {
+    const entry = manifest.objects[i]
+    const meta = entry.metadata
+    if (!meta) continue
+    const mesh = viewer.scene?.children?.[1 + i]
+    if (!mesh?.userData?.isPointCloud || !mesh.material) continue
+    if (typeof meta.pointSize === 'number') mesh.material.size = meta.pointSize
+    if (typeof meta.sizeAttenuation === 'boolean') mesh.material.sizeAttenuation = meta.sizeAttenuation
+  }
+}
+
+/**
  * Resolve a slide's camera, honoring `projectionRef` when set.
  * Always returns an `up` vector: derived from the projection's quaternion
  * for projection cameras, or world-Y for free cameras.

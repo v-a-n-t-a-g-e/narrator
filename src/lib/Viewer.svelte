@@ -1,7 +1,7 @@
 <script>
   import { SceneViewer } from '@krisenstab/vantage'
   import { project } from './project.svelte.js'
-  import { applySlideState } from '$preview/sceneState.js'
+  import { applySlideState, applyPointCloudDisplay } from '$preview/sceneState.js'
   import { setVisibilityOverride, projectionPose } from './captureState.svelte.js'
   import CapturePanel from './CapturePanel.svelte'
   import { onMount } from 'svelte'
@@ -37,6 +37,7 @@
     viewer = new SceneViewer(canvas)
     viewer.openProject(project.handle.fs.readFile).then((m) => {
       manifest = m
+      applyPointCloudDisplay(viewer, manifest)
       if (initialSlide) applySlideState(viewer, manifest, initialSlide)
       if (initialCamera !== null) viewer.setCameraState(initialCamera)
     })
